@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<!-- Общие куски страниц: <head> и шапка с навигацией и данными пользователя. -->
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' - PetClinicLog'">PetClinicLog</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header th:fragment="header">
+    <strong>PetClinicLog</strong>
+    <nav>
+        <a th:href="@{/}">Пациенты</a>
+        <a th:href="@{/appointments}">Приёмы</a>
+        <a th:href="@{/patients/new}" th:if="${isAdmin}">Новый пациент</a>
+        <a th:href="@{/appointments/new}" th:if="${isAdmin}">Новый приём</a>
+        <a th:href="@{/owners}" th:if="${isAdmin}">Владельцы</a>
+        <a th:href="@{/stats}" th:if="${isAdmin}">Статистика</a>
+    </nav>
+    <span class="role">
+        <span th:text="${currentLogin} + ' (' + (${isAdmin} ? 'администратор' : 'врач') + ')'">admin</span>
+        <form class="inline" method="post" th:action="@{/logout}"><button class="link">Выйти</button></form>
+    </span>
+</header>
+</body>
+</html>

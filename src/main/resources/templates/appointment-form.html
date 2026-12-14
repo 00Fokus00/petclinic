@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${appointment.id == null ? 'Новый приём' : 'Изменение приёма'})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1 th:text="${appointment.id == null ? 'Новый приём' : 'Изменение приёма'}">Приём</h1>
+    <p class="muted" th:unless="${isAdmin}">Врач меняет только статус, жалобы, диагноз и стоимость своих приёмов.</p>
+
+    <form class="card" method="post"
+          th:action="${appointment.id == null} ? @{/appointments} : @{/appointments/{id}(id=${appointment.id})}">
+        <label>Пациент *
+            <select name="patientId" th:disabled="${!isAdmin}">
+                <option value="" th:selected="${appointment.patientId == null}">-- выберите --</option>
+                <option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.name + ' (' + p.owner.fullName + ')'}"
+                        th:selected="${p.id == appointment.patientId}"></option>
+            </select>
+            <span class="err" th:if="${errors['patientId'] != null}" th:text="${errors['patientId']}"></span>
+        </label>
+        <label>Врач *
+            <select name="vetLogin" th:disabled="${!isAdmin}">
+                <option value="" th:selected="${appointment.vetLogin == null}">-- выберите --</option>
+                <option th:each="v : ${vets}" th:value="${v.login}" th:text="${v.login}"
+                        th:selected="${v.login == appointment.vetLogin}"></option>
+            </select>
+            <span class="err" th:if="${errors['vetLogin'] != null}" th:text="${errors['vetLogin']}"></span>
+        </label>
+        <label>Дата и время *
+            <input type="datetime-local" name="visitAt" th:disabled="${!isAdmin}"
+                   th:value="${appointment.visitAt != null} ? ${#temporals.format(appointment.visitAt, 'yyyy-MM-dd') + 'T' + #temporals.format(appointment.visitAt, 'HH:mm')} : ''">
+            <span class="err" th:if="${errors['visitAt'] != null}" th:text="${errors['visitAt']}"></span>
+        </label>
+        <label>Статус *
+            <select name="status">
+                <option th:each="s : ${allStatuses}" th:value="${s.name()}" th:text="${s.title}"
+                        th:selected="${s == appointment.status}"></option>
+            </select>
+            <span class="err" th:if="${errors['status'] != null}" th:text="${errors['status']}"></span>
+        </label>
+        <label>Причина обращения / жалобы (до 1000 символов)
+            <textarea name="complaints" rows="3" th:text="${appointment.complaints}"></textarea>
+            <span class="err" th:if="${errors['complaints'] != null}" th:text="${errors['complaints']}"></span>
+        </label>
+        <label>Диагноз (до 500 символов)
+            <textarea name="diagnosis" rows="3" th:text="${appointment.diagnosis}"></textarea>
+            <span class="err" th:if="${errors['diagnosis'] != null}" th:text="${errors['diagnosis']}"></span>
+        </label>
+        <label>Стоимость, руб. (0.00 - 999999.99)
+            <input type="number" name="cost" step="0.01" min="0" max="999999.99" th:value="${appointment.cost}">
+            <span class="err" th:if="${errors['cost'] != null}" th:text="${errors['cost']}"></span>
+        </label>
+        <button>Сохранить</button>
+        <a th:href="@{/appointments}">Отмена</a>
+    </form>
+</main>
+</body>
+</html>

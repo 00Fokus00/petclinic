@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${title ?: 'Ошибка'})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1 th:text="${title ?: 'Ошибка'}">Ошибка</h1>
+    <p th:text="${message ?: 'Страница не найдена или произошла ошибка.'}"></p>
+    <p><a href="javascript:history.back()">Назад</a></p>
+</main>
+</body>
+</html>

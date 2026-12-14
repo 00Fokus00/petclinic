@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Статистика')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Статистика приёмов</h1>
+
+    <form class="filters" method="get" th:action="@{/stats}">
+        <label>С
+            <input type="date" name="from" th:value="${from}">
+        </label>
+        <label>По
+            <input type="date" name="to" th:value="${to}">
+        </label>
+        <button>Показать</button>
+    </form>
+
+    <table>
+        <tr><th>Показатель</th><th>Значение</th></tr>
+        <tr><td>Всего приёмов за период</td><td th:text="${stats.total}"></td></tr>
+        <tr><td>Запланировано</td><td th:text="${stats.planned}"></td></tr>
+        <tr><td>Завершено</td><td th:text="${stats.done}"></td></tr>
+        <tr><td>Отменено</td><td th:text="${stats.cancelled}"></td></tr>
+        <tr><td>Выручка (завершённые приёмы), руб.</td>
+            <td th:text="${#numbers.formatDecimal(stats.revenue, 1, 'WHITESPACE', 2, 'COMMA')}"></td></tr>
+    </table>
+</main>
+</body>
+</html>

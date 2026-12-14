@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Владельцы')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Владельцы</h1>
+
+    <div class="box">
+        <form class="card" method="post"
+              th:action="${owner.id == null} ? @{/owners} : @{/owners/{id}(id=${owner.id})}">
+            <h2 th:text="${owner.id == null ? 'Новый владелец' : 'Изменение владельца'}">Владелец</h2>
+            <label>ФИО *
+                <input name="fullName" th:value="${owner.fullName}">
+                <span class="err" th:if="${errors['fullName'] != null}" th:text="${errors['fullName']}"></span>
+            </label>
+            <label>Телефон * (+7 (XXX) XXX-XX-XX)
+                <input name="phone" th:value="${owner.phone}" placeholder="+7 (900) 123-45-67">
+                <span class="err" th:if="${errors['phone'] != null}" th:text="${errors['phone']}"></span>
+            </label>
+            <label>Email
+                <input name="email" th:value="${owner.email}">
+                <span class="err" th:if="${errors['email'] != null}" th:text="${errors['email']}"></span>
+            </label>
+            <button th:text="${owner.id == null ? 'Добавить владельца' : 'Сохранить'}">Сохранить</button>
+            <a th:href="@{/owners}" th:if="${owner.id != null}">Отмена</a>
+        </form>
+    </div>
+
+    <p class="muted" th:if="${owners.isEmpty()}">Владельцев пока нет.</p>
+
+    <table th:unless="${owners.isEmpty()}">
+        <tr><th>ФИО</th><th>Телефон</th><th>Email</th><th></th></tr>
+        <tr th:each="o : ${owners}">
+            <td th:text="${o.fullName}"></td>
+            <td th:text="${o.phone}"></td>
+            <td th:text="${o.email}"></td>
+            <td class="act">
+                <a th:href="@{/owners/{id}/edit(id=${o.id})}">Изменить</a>
+                <form class="inline" method="post" th:action="@{/owners/delete}"
+                      onsubmit="return confirm('Удалить владельца?')">
+                    <input type="hidden" name="id" th:value="${o.id}">
+                    <button class="danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${patient.id == null ? 'Новый пациент' : 'Изменение пациента'})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1 th:text="${patient.id == null ? 'Новый пациент' : 'Изменение пациента'}">Пациент</h1>
+
+    <p th:if="${owners.isEmpty()}">Сначала <a th:href="@{/owners}">добавьте владельца</a>.</p>
+
+    <form class="card" method="post"
+          th:action="${patient.id == null} ? @{/patients} : @{/patients/{id}(id=${patient.id})}"
+          th:unless="${owners.isEmpty()}">
+        <label>Кличка *
+            <input name="name" th:value="${patient.name}">
+            <span class="err" th:if="${errors['name'] != null}" th:text="${errors['name']}"></span>
+        </label>
+        <label>Вид *
+            <select name="species">
+                <option value="" th:selected="${patient.species == null}">-- выберите --</option>
+                <option th:each="s : ${allSpecies}" th:value="${s.name()}" th:text="${s.title}"
+                        th:selected="${s == patient.species}"></option>
+            </select>
+            <span class="err" th:if="${errors['species'] != null}" th:text="${errors['species']}"></span>
+        </label>
+        <label>Порода
+            <input name="breed" th:value="${patient.breed}">
+            <span class="err" th:if="${errors['breed'] != null}" th:text="${errors['breed']}"></span>
+        </label>
+        <label>Дата рождения
+            <input type="date" name="birthDate"
+                   th:value="${patient.birthDate != null} ? ${patient.birthDate.toString()} : ''">
+            <span class="err" th:if="${errors['birthDate'] != null}" th:text="${errors['birthDate']}"></span>
+        </label>
+        <label>Пол
+            <select name="sex">
+                <option value="" th:selected="${patient.sex == null}">-- не указан --</option>
+                <option th:each="s : ${allSex}" th:value="${s.name()}" th:text="${s.title}"
+                        th:selected="${s == patient.sex}"></option>
+            </select>
+        </label>
+        <label class="check">
+            <input type="checkbox" name="neutered" value="true" th:checked="${patient.neutered}">
+            <span>Кастрирован / стерилизована</span>
+        </label>
+        <label>Владелец *
+            <select name="ownerId">
+                <option value="" th:selected="${patient.ownerId == null}">-- выберите --</option>
+                <option th:each="o : ${owners}" th:value="${o.id}" th:text="${o.fullName + ', ' + o.phone}"
+                        th:selected="${o.id == patient.ownerId}"></option>
+            </select>
+            <span class="err" th:if="${errors['ownerId'] != null}" th:text="${errors['ownerId']}"></span>
+        </label>
+        <button>Сохранить</button>
+        <a th:href="@{/}">Отмена</a>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Лёгкое оформление: спокойные цвета, аккуратные отступы, без теней и градиентов. */
+body { font: 15px/1.5 "Segoe UI", Arial, sans-serif; margin: 0; color: #222; background: #f6f7f8; }
+a { color: #1f6f66; }
+header { padding: 12px 24px; background: #24574f; color: #fff; }
+header strong { margin-right: 28px; font-size: 17px; }
+header nav { display: inline; }
+header nav a { margin-right: 18px; color: #dcefeb; text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+.role { float: right; font-size: 14px; }
+.role a { margin-left: 6px; padding: 2px 9px; border-radius: 3px; color: #dcefeb; text-decoration: none; }
+.role a.on { background: #fff; color: #24574f; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d5d9dc; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e3e6e8; }
+th { background: #eaf0ef; font-weight: 600; font-size: 14px; }
+tbody tr:nth-child(even) td, table tr:nth-child(even) td { background: #fafbfb; }
+tr.deleted td { color: #8a9094; }
+form.filters { margin-bottom: 16px; padding: 12px 14px; background: #fff; border: 1px solid #d5d9dc; border-radius: 4px; }
+form.filters label { display: inline-block; margin: 0 12px 4px 0; }
+label { display: block; font-size: 13px; color: #555; }
+label input, label select { display: block; margin-top: 3px; }
+input, select { padding: 5px 7px; border: 1px solid #b9bfc3; border-radius: 3px; font: inherit; color: #222; background: #fff; }
+input:focus, select:focus { outline: 2px solid #9cc9c2; border-color: #24574f; }
+input[type=checkbox] { display: inline; }
+button { padding: 5px 14px; border: 1px solid #24574f; border-radius: 3px; background: #2f6f65; color: #fff; font: inherit; cursor: pointer; }
+button:hover { background: #24574f; }
+button.danger { background: #fff; color: #a32020; border-color: #c9a0a0; }
+button.danger:hover { background: #fbeaea; }
+button.link { background: #fff; color: #24574f; }
+button.link:hover { background: #eaf0ef; }
+.err { color: #a32020; font-size: 13px; }
+.card { max-width: 420px; padding: 16px; background: #fff; border: 1px solid #d5d9dc; border-radius: 4px; }
+.card label { margin-bottom: 12px; }
+.pager { margin: 14px 0; }
+.pager a { margin-right: 12px; }
+.badge { font-size: 12px; color: #a32020; background: #fbeaea; padding: 1px 6px; border-radius: 3px; }
+.muted { color: #777; }
+.box { margin-bottom: 18px; }
+form.inline { display: inline; }
+textarea { padding: 5px 7px; border: 1px solid #b9bfc3; border-radius: 3px; font: inherit; width: 100%; box-sizing: border-box; }
+.card input:not([type=checkbox]), .card select { width: 100%; box-sizing: border-box; }
+label.check { display: inline-block; margin: 0 14px 6px 0; color: #222; font-size: 14px; }
+label.check input { display: inline; margin: 0 4px 0 0; }
+.checks { margin: 4px 0 10px; }
+.exports { margin: 0 0 10px; }
+.exports a { margin-left: 8px; }
+td.act a { margin-right: 8px; }
+.role form { margin-left: 8px; }
+.card h2 { font-size: 17px; margin: 0 0 12px; }

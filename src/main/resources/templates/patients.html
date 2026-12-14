@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Пациенты')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main>
+    <h1>Пациенты</h1>
+
+    <form class="filters" method="get" th:action="@{/}">
+        <label>Поиск (кличка, владелец, телефон)
+            <input name="q" th:value="${query.search}">
+        </label>
+        <label>Приём с
+            <input type="date" name="from" th:value="${query.visitFrom}">
+        </label>
+        <label>Приём по
+            <input type="date" name="to" th:value="${query.visitTo}">
+        </label>
+        <label>Статус приёма
+            <select name="status">
+                <option value="" th:selected="${query.status == null}">Любой</option>
+                <option th:each="s : ${allStatuses}" th:value="${s.name()}" th:text="${s.title}"
+                        th:selected="${s == query.status}"></option>
+            </select>
+        </label>
+        <label>Сортировка
+            <select name="sort">
+                <option value="created" th:selected="${query.sortParam == 'created'}">Дата регистрации</option>
+                <option value="name" th:selected="${query.sortParam == 'name'}">Кличка</option>
+                <option value="visit" th:selected="${query.sortParam == 'visit'}">Дата последнего приёма</option>
+                <option value="owner" th:selected="${query.sortParam == 'owner'}">ФИО владельца</option>
+            </select>
+        </label>
+        <label>Порядок
+            <select name="dir">
+                <option value="desc" th:selected="${query.descending}">По убыванию</option>
+                <option value="asc" th:selected="${!query.descending}">По возрастанию</option>
+            </select>
+        </label>
+        <label>На странице
+            <select name="size">
+                <option th:each="n : ${pageSizes}" th:value="${n}" th:text="${n}" th:selected="${n == query.size}"></option>
+            </select>
+        </label>
+        <div class="checks">
+            <span class="muted">Вид:</span>
+            <label class="check" th:each="s : ${allSpecies}">
+                <input type="checkbox" name="species" th:value="${s.name()}" th:checked="${query.species.contains(s)}">
+                <span th:text="${s.title}"></span>
+            </label>
+            <label class="check">
+                <input type="checkbox" name="deleted" value="true" th:checked="${query.showDeleted}">
+                <span>Показать удалённые</span>
+            </label>
+        </div>
+        <button>Найти</button>
+        <a th:href="@{/}">Сбросить</a>
+    </form>
+
+    <p class="exports" th:if="${isAdmin}">Экспорт текущего списка:
+        <a th:href="@{${'/patients/export.csv?' + queryString}}">CSV</a>
+    </p>
+
+    <p class="muted" th:if="${result.content.isEmpty()}">Пациентов не найдено.</p>
+
+    <table th:unless="${result.content.isEmpty()}">
+        <tr>
+            <th>Кличка</th><th>Вид</th><th>Порода</th><th>Дата рождения</th><th>Пол</th>
+            <th>Владелец</th><th>Телефон</th><th>Последний приём</th><th>Зарегистрирован</th><th></th>
+        </tr>
+        <tr th:each="p : ${result.content}" th:classappend="${p.deleted} ? 'deleted'">
+            <td>
+                <span th:text="${p.name}"></span>
+                <span class="badge" th:if="${p.deleted}">удалён</span>
+            </td>
+            <td th:text="${p.species.title}"></td>
+            <td th:text="${p.breed}"></td>
+            <td th:text="${p.birthDate != null} ? ${#temporals.format(p.birthDate, 'dd.MM.yyyy')} : ''"></td>
+            <td>
+                <span th:text="${p.sex != null} ? ${p.sex.title} : ''"></span>
+                <span class="muted" th:if="${p.neutered}">(кастр.)</span>
+            </td>
+            <td th:text="${p.owner.fullName}"></td>
+            <td th:text="${p.owner.phone}"></td>
+            <td th:text="${p.lastVisitAt != null} ? ${#temporals.format(p.lastVisitAt, 'dd.MM.yyyy')} : '-'"></td>
+            <td th:text="${#temporals.format(p.createdAt, 'dd.MM.yyyy')}"></td>
+            <td class="act">
+                <a th:href="@{/appointments(patientId=${p.id})}">Приёмы</a>
+                <th:block th:if="${isAdmin}">
+                    <a th:href="@{/patients/{id}/edit(id=${p.id})}">Изменить</a>
+                    <form class="inline" method="post" th:action="@{/patients/delete}" th:unless="${p.deleted}"
+                          onsubmit="return confirm('Удалить пациента? Запись можно будет восстановить.')">
+                        <input type="hidden" name="id" th:value="${p.id}">
+                        <button class="danger">Удалить</button>
+                    </form>
+                    <form class="inline" method="post" th:action="@{/patients/restore}" th:if="${p.deleted}">
+                        <input type="hidden" name="id" th:value="${p.id}">
+                        <button class="link">Восстановить</button>
+                    </form>
+                </th:block>
+            </td>
+        </tr>
+    </table>
+
+    <div class="pager">
+        <a th:if="${result.hasPrevious()}"
+           th:href="@{${'/?' + queryString + '&page=' + result.number}}">&larr; Назад</a>
+        <span>Страница <b th:text="${result.number + 1}"></b>
+            из <b th:text="${result.totalPages gt 0 ? result.totalPages : 1}"></b>,
+            всего записей: <b th:text="${result.totalElements}"></b></span>
+        <a th:if="${result.hasNext()}"
+           th:href="@{${'/?' + queryString + '&page=' + (result.number + 2)}}">Вперёд &rarr;</a>
+    </div>
+</main>
+</body>
+</html>

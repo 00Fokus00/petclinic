@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вход')}"></head>
+<body>
+<main>
+    <h1>PetClinicLog: вход</h1>
+    <p class="err" th:if="${param.error}">Неверный логин или пароль.</p>
+    <p class="muted" th:if="${param.logout}">Вы вышли из системы.</p>
+
+    <form class="card" method="post" th:action="@{/login}">
+        <label>Логин
+            <input name="username" autofocus>
+        </label>
+        <label>Пароль
+            <input name="password" type="password">
+        </label>
+        <button>Войти</button>
+    </form>
+    <p class="muted">Демо-пользователи: admin / admin123 (администратор), vet1 / vet123 (врач).</p>
+</main>
+</body>
+</html>
